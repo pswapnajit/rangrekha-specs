@@ -19,6 +19,8 @@ export class RangrekhaFinishUI extends BaseScriptComponent {
   public onStartAgain: Event<void> = new Event<void>();
 
   private startAgainButton: Button | null = null;
+  private built = false;
+  private visible = false;
 
   onAwake(): void {
     this.createEvent("OnStartEvent").bind(() => this.onStart());
@@ -29,9 +31,15 @@ export class RangrekhaFinishUI extends BaseScriptComponent {
       print("[RangrekhaFinishUI] ERROR: cardHost not wired");
       return;
     }
-    this.buildCard();
-    // Start hidden
-    this.hide();
+    if (!this.built) {
+      this.buildCard();
+      this.built = true;
+    }
+    // Only hide if show() hasn't been called yet — prevents racing with show() that
+    // enabled cardHost (triggering this OnStartEvent) and then getting re-hidden.
+    if (!this.visible) {
+      this.hide();
+    }
   }
 
   private buildCard(): void {
@@ -78,10 +86,18 @@ export class RangrekhaFinishUI extends BaseScriptComponent {
   }
 
   show(): void {
-    if (this.cardHost) this.cardHost.enabled = true;
+    this.visible = true;
+    if (!this.cardHost) return;
+    // If onStart hasn't fired yet (cardHost was disabled at Lens start), build lazily now.
+    if (!this.built) {
+      this.buildCard();
+      this.built = true;
+    }
+    this.cardHost.enabled = true;
   }
 
   hide(): void {
+    this.visible = false;
     if (this.cardHost) this.cardHost.enabled = false;
   }
 }

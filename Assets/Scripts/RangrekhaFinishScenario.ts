@@ -36,7 +36,8 @@ export class RangrekhaFinishScenario extends Scenario {
 
     // --- Wait for all 8 diyas to light sequentially (8 × 0.4s = 3.2s + buffer) ---
     // RangrekhaDiya.lightAll() fires diya_0 .. diya_7 with 0.4s gaps.
-    await sleep(4500);
+    // Allow 7 s total: 3.2 s lighting + ~1.4 s interactor/scheduler overhead + 2.4 s safety margin.
+    await sleep(7000);
 
     // --- Verify at least the first and last diya SceneObjects are enabled ---
     const diya0 = findSceneObjectByName("Diya_0");
@@ -49,7 +50,6 @@ export class RangrekhaFinishScenario extends Scenario {
     }
 
     // --- Verify "Shubh Deepavali!" finish card appeared ---
-    // FinishCardHost is the authored SceneObject wired to finishUI.cardHost
     const cardHost = findSceneObjectByName("FinishCardHost");
     if (cardHost) {
       expect(cardHost.enabled).toBe(true);
@@ -74,14 +74,16 @@ export class RangrekhaFinishScenario extends Scenario {
       expect(setupPanel.enabled).toBe(true);
     }
 
-    // FinishCard should be hidden again
+    // FinishCard should be hidden again (cardHost ref is still valid — not destroyed)
     if (cardHost) {
       expect(cardHost.enabled).toBe(false);
     }
 
-    // All diyas should be reset (disabled)
-    if (diya0) {
-      expect(diya0.enabled).toBe(false);
+    // onStartAgain() calls diyas.setup() which destroys+recreates diya objects.
+    // Re-fetch by name so we don't access a destroyed native object.
+    const diya0Fresh = findSceneObjectByName("Diya_0");
+    if (diya0Fresh) {
+      expect(diya0Fresh.enabled).toBe(false);
     }
   }
 }
