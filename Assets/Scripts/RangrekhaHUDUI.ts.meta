@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/38692b76-5399-4160-95bb-937b19ad0f33>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 53ebb037-5b5b-4efb-9e37-8e4d70bfa21b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 53ebb037-5b5b-4efb-9e37-8e4d70bfa21b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 34d69428-ecde-4faf-b5c0-86cff8d13cc5
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/34d69428-ecde-4faf-b5c0-86cff8d13cc5>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 6319246f-48dd-4a9c-b275-b7899df09bb2
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    arrowHost: false
+    buttonsHost: false
+    chipHost: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - chipHost: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      buttonsHost: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      arrowHost: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject chipHost {"hint":"Host for the colour chip card"}'
+    - '// @input SceneObject buttonsHost {"hint":"Host for Ring Done and Back buttons"}'
+    - '// @input SceneObject arrowHost {"hint":"Host for the out-of-view arrow indicator"}'

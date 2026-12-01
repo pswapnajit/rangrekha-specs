@@ -1,0 +1,77 @@
+- !<AssetImportMetadata/13adea7a-f0d3-4fcc-a1dc-287d8bb29a95>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 5b81cf5e-ddec-41bf-844b-77447c7c3105
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 5b81cf5e-ddec-41bf-844b-77447c7c3105
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 4c51622b-c391-4271-9a52-e2019333deed
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/4c51622b-c391-4271-9a52-e2019333deed>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: e7a480fd-e7f7-4309-a3a9-5a5835da6d8c
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cameraObject: false
+    directionHint: false
+    diyas: false
+    finishUI: false
+    floorY: false
+    hudUI: false
+    placementDistanceCm: false
+    ringGeometry: false
+    setupUI: false
+    stateComp: false
+    stencilRootObject: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - stateComp: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      ringGeometry: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      directionHint: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      diyas: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      setupUI: !<MappingBased.AssignableType_5> 00000000-0000-0000-0000-000000000000
+      hudUI: !<MappingBased.AssignableType_6> 00000000-0000-0000-0000-000000000000
+      finishUI: !<MappingBased.AssignableType_7> 00000000-0000-0000-0000-000000000000
+      cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      stencilRootObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      floorY: !<float> -100.000000
+      placementDistanceCm: !<float> 70.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input AssignableType_1 stateComp {"hint":"RangrekhaState component"}'
+    - '// @input AssignableType_2 ringGeometry {"hint":"RangrekhaRingGeometry component"}'
+    - '// @input AssignableType_3 directionHint {"hint":"RangrekhaDirectionHint component"}'
+    - '// @input AssignableType_4 diyas {"hint":"RangrekhaDiya component"}'
+    - '// @input AssignableType_5 setupUI {"hint":"RangrekhaSetupUI component"}'
+    - '// @input AssignableType_6 hudUI {"hint":"RangrekhaHUDUI component"}'
+    - '// @input AssignableType_7 finishUI {"hint":"RangrekhaFinishUI component"}'
+    - '// @input SceneObject cameraObject {"hint":"Camera SceneObject for FOV detection"}'
+    - '// @input SceneObject stencilRootObject {"hint":"Stencil root SceneObject"}'
+    - '// @input float floorY = -155 {"hint":"Floor Y position in world space (cm)"}'
+    - '// @input float placementDistanceCm = 70 {"hint":"Distance ahead of user to place stencil (cm)"}'

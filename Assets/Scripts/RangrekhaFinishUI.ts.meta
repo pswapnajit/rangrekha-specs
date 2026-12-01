@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/e09900ee-4718-4711-8a64-bded5b228f3f>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 8b664279-8f21-4c94-8b33-06ae9134bbf1
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 8b664279-8f21-4c94-8b33-06ae9134bbf1
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 8fc4fd6a-d8bb-49e9-93a9-f9dd03378a2b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/8fc4fd6a-d8bb-49e9-93a9-f9dd03378a2b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: ce3c4bc7-c306-49c6-9641-6bfc9556ba58
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    cardHost: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - cardHost: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject cardHost {"hint":"Host SceneObject for the finish card"}'

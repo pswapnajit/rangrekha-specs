@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/70d67f9a-9e3f-482b-adc9-093904df30a2>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 9462f327-3f67-40f5-9aa9-c0ca5b614472
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 9462f327-3f67-40f5-9aa9-c0ca5b614472
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 2dec042e-80a9-4fc8-9cb5-6799dae38318
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/2dec042e-80a9-4fc8-9cb5-6799dae38318>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 30b1f98c-d697-4e21-8abc-5a2bd9460458
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    diyaRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - diyaRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject diyaRoot {"hint":"Parent SceneObject for all diya lights"}'

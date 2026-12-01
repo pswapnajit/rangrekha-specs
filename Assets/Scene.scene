@@ -5,6 +5,8 @@
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> f5d74682-203a-4970-81ea-9fa7b88c96bb
+    - !<own> e840054a-d771-4129-9ff0-52c5378b82fa
+    - !<own> 83976154-22e4-4014-bbb6-8be99c9ea691
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -177,6 +179,21 @@
   FalloffType: None
   FalloffRange: .inf
   ShadowType: None
+- !<SceneObject/00a96458-9660-4580-b9ce-120adfae2837>
+  PrefabRemaps:
+    []
+  Name: RangrekhaSizeSliderScenario
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 95ac15e4-351d-41d7-8524-d5a2441ebd0e
 - !<SceneObject/012a3973-9507-4230-a6ff-2b8dfd2154fe>
   PrefabRemaps:
     []
@@ -192,6 +209,38 @@
     - !<own> 276368e3-f687-4cc6-947d-24de3a78c9af
   Components:
     []
+- !<ScriptComponent/01c6330b-b14e-4e31-b4fa-30d5f5ce2459>
+  PrefabRemaps:
+    []
+  Name: RangrekhaFinishUI
+  Enabled: true
+  ScriptAsset: !<reference> 8b664279-8f21-4c94-8b33-06ae9134bbf1
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      cardHost: !<reference.SceneObject> c85256d4-0176-4263-9b5c-c66d6bcb1492
+  ScriptTypes:
+    "":
+      {}
+- !<ScriptComponent/02e02ad8-5d38-4d87-b00a-4f569ceedf07>
+  PrefabRemaps:
+    []
+  Name: RangrekhaState
+  Enabled: true
+  ScriptAsset: !<reference> 73d283f5-8c44-463f-9d07-cb212a8c47e2
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/0451d993-a1f7-464e-9b69-32c0d9af8ed7>
   PrefabRemaps:
     []
@@ -235,6 +284,23 @@
     HasSegmentScaleCompensation: false
   Children:
     []
+  Components:
+    []
+- !<SceneObject/07a43bca-22b4-4a02-81ef-d7f4e32c546d>
+  PrefabRemaps:
+    []
+  Name: RangrekhaHUD
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: -110.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 46eb3cc1-0d0d-4af1-859a-48395197cc57
+    - !<own> 8f8fbf70-29d2-4549-992a-a74c11b1d46a
+    - !<own> ee48992e-c200-44f1-944a-392d8920e53a
   Components:
     []
 - !<ScriptComponent/0847d2bb-a13f-4c4a-a404-169f67308f6f>
@@ -361,6 +427,24 @@
     - !<own> 9e373d68-993f-4c8f-83a0-6644f1d9fefd
   Components:
     []
+- !<ScriptComponent/109872a9-1f11-4412-b138-44fe31288b83>
+  PrefabRemaps:
+    []
+  Name: RangrekhaHUDUI
+  Enabled: true
+  ScriptAsset: !<reference> 53ebb037-5b5b-4efb-9e37-8e4d70bfa21b
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      chipHost: !<reference.SceneObject> 46eb3cc1-0d0d-4af1-859a-48395197cc57
+      buttonsHost: !<reference.SceneObject> 8f8fbf70-29d2-4549-992a-a74c11b1d46a
+      arrowHost: !<reference.SceneObject> ee48992e-c200-44f1-944a-392d8920e53a
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/10f60da2-2196-40ad-9e72-8a6bc7e86f35>
   PrefabRemaps:
     []
@@ -433,6 +517,23 @@
     - !<own> a6af4948-9adc-4052-ae22-db902dd2764e
   Components:
     []
+- !<SceneObject/155b4ac0-978e-4b35-bbad-36d726c33c34>
+  PrefabRemaps:
+    []
+  Name: RangrekhaStencil
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -155.000000, z: -70.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 78408713-6ff9-48e8-a451-100c16b975a6
+    - !<own> adae3121-cc04-4e35-8d12-d7992a444578
+    - !<own> 8749641c-00d2-494f-8dae-1d2f28395527
 - !<SceneObject/181c239f-175e-4912-94fc-d37a2599b2d6>
   PrefabRemaps:
     []
@@ -448,6 +549,22 @@
     []
   Components:
     []
+- !<SceneObject/1a47e344-376b-439f-9ef9-78cd348a278a>
+  PrefabRemaps:
+    []
+  Name: RangrekhaController
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 6507a867-340f-44f8-a1ff-cac6a18d5edc
+    - !<own> 02e02ad8-5d38-4d87-b00a-4f569ceedf07
 - !<RenderMeshVisual/1f969daa-5809-4500-b314-98d91ccba131>
   PrefabRemaps:
     []
@@ -700,6 +817,21 @@
   BlendNormals: false
   BlendShapes:
     {}
+- !<SceneObject/360fe3db-918d-4b53-aed5-ecbccfc86824>
+  PrefabRemaps:
+    []
+  Name: RangrekhaFinishScenario
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> c170b99a-98e2-4cb2-920e-d99e962df540
 - !<SceneObject/3661a02d-e367-4cf5-af47-407a191f4ce2>
   PrefabRemaps:
     []
@@ -851,6 +983,21 @@
     - !<own> 8fe2a532-9bf3-4cde-b598-04ce5470718d
   Components:
     []
+- !<SceneObject/46eb3cc1-0d0d-4af1-859a-48395197cc57>
+  PrefabRemaps:
+    []
+  Name: ChipHost
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: -15.000000, y: -60.000000, z: 0.000000}
+    Rotation: {x: -15.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 109872a9-1f11-4412-b138-44fe31288b83
 - !<SceneObject/4c195c04-c397-454e-bd08-3485f37d84fe>
   PrefabRemaps:
     []
@@ -974,6 +1121,21 @@
   ScriptTypes:
     "":
       {}
+- !<SceneObject/6353bcc1-970e-4459-a057-ac73e27f8569>
+  PrefabRemaps:
+    []
+  Name: RangrekhaPlaceScenario
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> a4a602e8-2574-4707-be57-0d470b32d92a
 - !<ScriptComponent/64f27597-c99d-4c59-8a08-05459cc2258d>
   PrefabRemaps:
     []
@@ -990,6 +1152,33 @@
       handType: left
       _meshType: None
       _fullHandMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    "":
+      {}
+- !<ScriptComponent/6507a867-340f-44f8-a1ff-cac6a18d5edc>
+  PrefabRemaps:
+    []
+  Name: RangrekhaMain
+  Enabled: true
+  ScriptAsset: !<reference> 5b81cf5e-ddec-41bf-844b-77447c7c3105
+  ScriptInputsDefault:
+    floorY: true
+    placementDistanceCm: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      stateComp: !<MappingBased.AssignableType_1> 02e02ad8-5d38-4d87-b00a-4f569ceedf07
+      ringGeometry: !<MappingBased.AssignableType_2> 78408713-6ff9-48e8-a451-100c16b975a6
+      directionHint: !<MappingBased.AssignableType_3> adae3121-cc04-4e35-8d12-d7992a444578
+      diyas: !<MappingBased.AssignableType_4> 8749641c-00d2-494f-8dae-1d2f28395527
+      setupUI: !<MappingBased.AssignableType_5> 8b36d91f-6efd-4029-98bc-026b883697e8
+      hudUI: !<MappingBased.AssignableType_6> 109872a9-1f11-4412-b138-44fe31288b83
+      finishUI: !<MappingBased.AssignableType_7> 01c6330b-b14e-4e31-b4fa-30d5f5ce2459
+      cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      stencilRootObject: !<reference.SceneObject> 155b4ac0-978e-4b35-bbad-36d726c33c34
+      floorY: !<float> -100.000000
+      placementDistanceCm: !<float> 70.000000
   ScriptTypes:
     "":
       {}
@@ -1101,6 +1290,37 @@
     - !<own> 6dbaab8f-d98a-4f36-b836-1d7c8a0cca87
   Components:
     []
+- !<ScriptComponent/711f0cfa-2a95-40c7-9ac8-6992a2ffe3e5>
+  PrefabRemaps:
+    []
+  Name: LeafIndex
+  Enabled: true
+  ScriptAsset: !<reference> 853a001f-522b-4149-b724-f254e7d5381c
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/71a52525-e875-4238-a23e-bd092c7ad905>
+  PrefabRemaps:
+    []
+  Name: SetupPanelHost
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 10.000000, z: -60.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8b36d91f-6efd-4029-98bc-026b883697e8
 - !<SceneObject/71e47ae8-e7da-438c-be22-b495f0fbd4fe>
   PrefabRemaps:
     []
@@ -1176,6 +1396,22 @@
     []
   Components:
     - !<own> c8e031d3-a8a1-468a-a419-427f8556de4c
+- !<ScriptComponent/78408713-6ff9-48e8-a451-100c16b975a6>
+  PrefabRemaps:
+    []
+  Name: RangrekhaRingGeometry
+  Enabled: true
+  ScriptAsset: !<reference> 855ef1ae-22f6-4d36-999e-406e2e9b00ca
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      stencilRoot: !<reference.SceneObject> 155b4ac0-978e-4b35-bbad-36d726c33c34
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/7aa85bd8-d423-42cd-b190-473711e94929>
   PrefabRemaps:
     []
@@ -1300,6 +1536,25 @@
     - !<own> dcc36a33-e23d-48f3-8e96-f9c9fd3cd030
   Components:
     []
+- !<SceneObject/83976154-22e4-4014-bbb6-8be99c9ea691>
+  PrefabRemaps:
+    []
+  Name: LeafIndex
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 6353bcc1-970e-4459-a057-ac73e27f8569
+    - !<own> c0b7df6a-3218-4a05-ab3a-990f1b4171eb
+    - !<own> 00a96458-9660-4580-b9ce-120adfae2837
+    - !<own> 91732d52-9c54-4688-883e-38a0fc7bde2e
+    - !<own> 360fe3db-918d-4b53-aed5-ecbccfc86824
+  Components:
+    - !<own> 711f0cfa-2a95-40c7-9ac8-6992a2ffe3e5
 - !<SceneObject/83ef588c-5040-4344-b15f-0554c739da0b>
   PrefabRemaps:
     []
@@ -1346,6 +1601,22 @@
   ScriptTypes:
     "":
       {}
+- !<ScriptComponent/8749641c-00d2-494f-8dae-1d2f28395527>
+  PrefabRemaps:
+    []
+  Name: RangrekhaDiya
+  Enabled: true
+  ScriptAsset: !<reference> 9462f327-3f67-40f5-9aa9-c0ca5b614472
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      diyaRoot: !<reference.SceneObject> 155b4ac0-978e-4b35-bbad-36d726c33c34
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/879ce45b-bd5e-40ff-a3fe-d821523427e4>
   PrefabRemaps:
     []
@@ -1364,6 +1635,22 @@
     - !<own> 1fc7fa3e-6910-4741-b8a7-1b6660a39a9d
   Components:
     - !<own> 28e05826-1521-46fa-a54c-80f2957ec80c
+- !<ScriptComponent/8b36d91f-6efd-4029-98bc-026b883697e8>
+  PrefabRemaps:
+    []
+  Name: RangrekhaSetupUI
+  Enabled: true
+  ScriptAsset: !<reference> 87b9472b-893b-43f1-a9a4-62b513b58616
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      panelHost: !<reference.SceneObject> 71a52525-e875-4238-a23e-bd092c7ad905
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/8b877074-7eee-4be1-b669-714f8d5a1da3>
   PrefabRemaps:
     []
@@ -1417,6 +1704,37 @@
     - !<own> b859e31c-4c76-46bd-bd6a-042228e52728
   Components:
     []
+- !<ScriptComponent/8dc03e1f-7939-4865-8415-63dba534f5f1>
+  PrefabRemaps:
+    []
+  Name: RangrekhaRingDoneScenario
+  Enabled: true
+  ScriptAsset: !<reference> bcb78632-7713-471c-a3ca-ed4100f6cb10
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/8f8fbf70-29d2-4549-992a-a74c11b1d46a>
+  PrefabRemaps:
+    []
+  Name: ButtonsHost
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -60.000000, z: 0.000000}
+    Rotation: {x: -20.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/8fe2a532-9bf3-4cde-b598-04ce5470718d>
   PrefabRemaps:
     []
@@ -1432,6 +1750,37 @@
     - !<own> 8cb3dd13-6ebf-41e6-9a23-94a69dd96f87
   Components:
     []
+- !<SceneObject/91732d52-9c54-4688-883e-38a0fc7bde2e>
+  PrefabRemaps:
+    []
+  Name: RangrekhaOutOfViewScenario
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 93b44563-d96c-41ed-964b-d4e5cb634e25
+- !<ScriptComponent/93b44563-d96c-41ed-964b-d4e5cb634e25>
+  PrefabRemaps:
+    []
+  Name: RangrekhaOutOfViewScenario
+  Enabled: true
+  ScriptAsset: !<reference> 1569552f-349e-46f2-93c1-eeb4d2025100
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/9468c53c-f76f-49b7-8a49-b5ec6af1c5a3>
   PrefabRemaps:
     []
@@ -1448,6 +1797,22 @@
     - !<own> e9454e66-5d09-4a8a-bcd7-dea762326a48
   Components:
     []
+- !<ScriptComponent/95ac15e4-351d-41d7-8524-d5a2441ebd0e>
+  PrefabRemaps:
+    []
+  Name: RangrekhaSizeSliderScenario
+  Enabled: true
+  ScriptAsset: !<reference> c8630a74-64db-4241-8984-f78ad5fd2468
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/988c408a-99dc-47e6-b7c4-efbf4bf8dc3c>
   PrefabRemaps:
     []
@@ -1524,6 +1889,22 @@
     - !<own> 46ea93d6-d161-4453-9064-6ac11e1d6523
   Components:
     []
+- !<ScriptComponent/a4a602e8-2574-4707-be57-0d470b32d92a>
+  PrefabRemaps:
+    []
+  Name: RangrekhaPlaceScenario
+  Enabled: true
+  ScriptAsset: !<reference> 45a83056-eb32-4b56-a710-967227cdc71f
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/a4b1ce71-4840-4493-bc52-58f3c13933e1>
   PrefabRemaps:
     []
@@ -1663,6 +2044,22 @@
     - !<own> f6687ab7-52ac-408d-a892-8a9559125450
   Components:
     []
+- !<ScriptComponent/adae3121-cc04-4e35-8d12-d7992a444578>
+  PrefabRemaps:
+    []
+  Name: RangrekhaDirectionHint
+  Enabled: true
+  ScriptAsset: !<reference> 0aff2dbe-7a59-4dd7-90ec-92a884e56be2
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      hintRoot: !<reference.SceneObject> 155b4ac0-978e-4b35-bbad-36d726c33c34
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/b22d97e6-4c06-4135-af29-d26adb2b9d86>
   PrefabRemaps:
     []
@@ -1843,6 +2240,52 @@
     []
   Components:
     []
+- !<SceneObject/c0b7df6a-3218-4a05-ab3a-990f1b4171eb>
+  PrefabRemaps:
+    []
+  Name: RangrekhaRingDoneScenario
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 8dc03e1f-7939-4865-8415-63dba534f5f1
+- !<ScriptComponent/c170b99a-98e2-4cb2-920e-d99e962df540>
+  PrefabRemaps:
+    []
+  Name: RangrekhaFinishScenario
+  Enabled: true
+  ScriptAsset: !<reference> 42ed1796-3bdb-4cba-b0dd-272530fd9642
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
+- !<SceneObject/c85256d4-0176-4263-9b5c-c66d6bcb1492>
+  PrefabRemaps:
+    []
+  Name: FinishCardHost
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 20.000000, z: -100.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 01c6330b-b14e-4e31-b4fa-30d5f5ce2459
 - !<ScriptComponent/c8e031d3-a8a1-468a-a419-427f8556de4c>
   PrefabRemaps:
     []
@@ -2216,6 +2659,25 @@
     - !<own> 0f983d21-20bc-4d89-a991-fbb95bacbd64
   Components:
     []
+- !<SceneObject/e840054a-d771-4129-9ff0-52c5378b82fa>
+  PrefabRemaps:
+    []
+  Name: Rangrekha
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    - !<own> 1a47e344-376b-439f-9ef9-78cd348a278a
+    - !<own> 155b4ac0-978e-4b35-bbad-36d726c33c34
+    - !<own> 71a52525-e875-4238-a23e-bd092c7ad905
+    - !<own> 07a43bca-22b4-4a02-81ef-d7f4e32c546d
+    - !<own> c85256d4-0176-4263-9b5c-c66d6bcb1492
+  Components:
+    []
 - !<SceneObject/e9454e66-5d09-4a8a-bcd7-dea762326a48>
   PrefabRemaps:
     []
@@ -2254,6 +2716,21 @@
     Fingers_length: 0.000000
     Thumb_inflate: 0.000000
     Thumb_length: 0.000000
+- !<SceneObject/ee48992e-c200-44f1-944a-392d8920e53a>
+  PrefabRemaps:
+    []
+  Name: ArrowHost
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: -35.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    []
 - !<SceneObject/f0394c5d-4c44-4c65-a77c-e1c7e05ca905>
   PrefabRemaps:
     []

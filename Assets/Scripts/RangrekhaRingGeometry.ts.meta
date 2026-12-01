@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/536cfe8d-98ec-4c22-b0ad-c56e5a04a51c>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 855ef1ae-22f6-4d36-999e-406e2e9b00ca
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 855ef1ae-22f6-4d36-999e-406e2e9b00ca
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 1fe7277e-96a1-41f0-94d6-76f2ac31e6e7
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/1fe7277e-96a1-41f0-94d6-76f2ac31e6e7>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: e7f41346-bd90-4e7a-ac2c-5aeea28f1158
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    stencilRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - stencilRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject stencilRoot {"hint":"Root SceneObject for the entire rangoli stencil"}'

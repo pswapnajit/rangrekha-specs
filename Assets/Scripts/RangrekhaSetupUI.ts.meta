@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/7f4418b1-3ff6-4cea-a6ea-ab42c2700040>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 87b9472b-893b-43f1-a9a4-62b513b58616
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 87b9472b-893b-43f1-a9a4-62b513b58616
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b9287398-a367-4f97-8805-175a0991e0df
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b9287398-a367-4f97-8805-175a0991e0df>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: b736ec5d-b7c9-4c60-b218-1aa43581f96f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    panelHost: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - panelHost: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject panelHost {"hint":"Host SceneObject for the setup panel"}'

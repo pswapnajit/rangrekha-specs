@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/a2990a4e-0855-45d4-a0aa-483eeb0ce4f9>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0aff2dbe-7a59-4dd7-90ec-92a884e56be2
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0aff2dbe-7a59-4dd7-90ec-92a884e56be2
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a16618ac-326f-4d3b-a451-4efd90ecd168
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a16618ac-326f-4d3b-a451-4efd90ecd168>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 1cd63f50-5e8d-41ab-877d-d58c98bfe4a6
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    hintRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - hintRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject hintRoot {"hint":"Root object to attach the hint dash to"}'
