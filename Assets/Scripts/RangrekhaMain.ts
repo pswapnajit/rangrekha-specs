@@ -66,14 +66,14 @@ export class RangrekhaMain extends BaseScriptComponent {
   @hint("Floor Y position in world space (cm)")
   floorY: number = -155;
 
-  @input
-  @hint("Distance ahead of user to place stencil (cm)")
-  placementDistanceCm: number = 70;
+  // Distance ahead of camera to place / preview the stencil (cm).
+  // Not an @input — baked so the inspector stored value cannot revert this change.
+  private readonly placementDistanceCm: number = 100;
 
   // --- Private state ---
   private outOfViewChimePlayed: boolean = false;
   private lastChimeTime: number = 0;
-  private readonly OUT_OF_VIEW_DOT_THRESHOLD = 0.3; // cos(~72 degrees) — generous FOV
+  private readonly OUT_OF_VIEW_DOT_THRESHOLD = 0.77; // cos(~40 degrees): Specs FOV is narrow, so anything >40° off-centre counts as out of view
   private readonly CHIME_COOLDOWN = 3.0; // seconds between bell chimes for OOV
 
   onAwake(): void {
@@ -159,7 +159,7 @@ export class RangrekhaMain extends BaseScriptComponent {
     const now = getTime();
     if (dot < this.OUT_OF_VIEW_DOT_THRESHOLD) {
       // Stencil is out of view
-      this.hudUI.showArrow(toStencil);
+      this.hudUI.showArrow(toStencil, camTransform);
 
       // Play chime if cooldown has passed
       if (now - this.lastChimeTime > this.CHIME_COOLDOWN) {
@@ -181,6 +181,8 @@ export class RangrekhaMain extends BaseScriptComponent {
 
   private enterSetupPhase(): void {
     if (this.setupUI) this.setupUI.show();
+    // Fix (B): position panel ahead of and slightly below the camera on each show
+    if (this.setupUI && this.cameraObject) this.setupUI.updatePanelPosition(this.cameraObject);
     if (this.hudUI) this.hudUI.hideAll();
     if (this.finishUI) this.finishUI.hide();
 
@@ -196,7 +198,8 @@ export class RangrekhaMain extends BaseScriptComponent {
 
     const cam = this.cameraObject.getTransform();
     const camPos = cam.getWorldPosition();
-    const camForward = cam.forward;
+    // Lens Studio cameras look along local -Z, so the view direction is -forward.
+    const camForward = cam.forward.uniformScale(-1);
 
     // Place stencil flat ahead on floor
     const flatForward = new vec3(camForward.x, 0, camForward.z).normalize();
@@ -210,11 +213,59 @@ export class RangrekhaMain extends BaseScriptComponent {
     // Flat on floor — no rotation needed (default is flat)
   }
 
+  /**
+   * Anchor the HUD (Ring done / Back + colour chip) at the stencil's near edge at knee
+   * height, tilted up toward the user, and the finish card above the far edge.
+   */
+  private layoutAroundStencil(): void {
+    if (!this.stencilRootObject || !this.cameraObject || !this.stateComp) return;
+    const cam = this.cameraObject.getTransform();
+    const camPos = cam.getWorldPosition();
+    const view = cam.forward.uniformScale(-1);
+    const flat = new vec3(view.x, 0, view.z).normalize();
+    const toCam = flat.uniformScale(-1);
+    const center = this.stencilRootObject.getTransform().getWorldPosition();
+    const radius = this.stateComp.diameter / 2;
+    const yaw = quat.lookAt(toCam, vec3.up());
+
+    if (this.hudUI) {
+      // The HUD hosts (chip, buttons, arrow) are children of the RangrekhaHUD root.
+      const hudRoot = this.hudUI.buttonsHost ? this.hudUI.buttonsHost.getParent() : null;
+      if (!hudRoot) return;
+      // The chip and button hosts already carry their own upward tilt, so only yaw here.
+      const rot = yaw;
+      // Buttons live at local (0,-60,0) and the chip at (-15,-60,0) under the HUD root.
+      // Front-right of the stencil so the controls never cover the design.
+      const right = new vec3(-flat.z, 0, flat.x);
+      const target = new vec3(
+        center.x + toCam.x * (radius + 5) + right.x * (radius * 0.6),
+        this.floorY + 40,
+        center.z + toCam.z * (radius + 5) + right.z * (radius * 0.6)
+      );
+      const offset = rot.multiplyVec3(new vec3(0, -60, 0));
+      hudRoot.getTransform().setWorldRotation(rot);
+      hudRoot.getTransform().setWorldPosition(target.sub(offset));
+      // Chip sits just above the buttons so both are visible together.
+      if (this.hudUI.chipHost) this.hudUI.chipHost.getTransform().setLocalPosition(new vec3(0, -49, 0));
+    }
+
+    if (this.finishUI && this.finishUI.cardHost) {
+      const card = this.finishUI.cardHost.getTransform();
+      card.setWorldPosition(new vec3(
+        center.x + flat.x * (radius * 0.2),
+        this.floorY + 45,
+        center.z + flat.z * (radius * 0.2)
+      ));
+      card.setWorldRotation(yaw.multiply(quat.fromEulerAngles(-25 * Math.PI / 180, 0, 0)));
+    }
+  }
+
   private onPlace(): void {
     if (!this.stateComp) return;
 
     // Freeze stencil position
     this.updateStencilPreviewPosition();
+    this.layoutAroundStencil();
     this.stateComp.place();
 
     // Update ring visuals to show ring 1 glowing
@@ -234,7 +285,7 @@ export class RangrekhaMain extends BaseScriptComponent {
     if (this.setupUI) this.setupUI.hide();
     if (this.hudUI) {
       this.hudUI.showAll();
-      this.hudUI.setRingInfo(RING_INFOS[0].name, 0, RING_COUNT);
+      this.hudUI.setRingInfo(RING_INFOS[0].name, 0, RING_COUNT, RING_INFOS[0].color);
     }
 
     // Update diyas position
@@ -254,6 +305,7 @@ export class RangrekhaMain extends BaseScriptComponent {
 
   private onRingDone(): void {
     if (!this.stateComp) return;
+    print("[Rangrekha] Ring done pressed (ring " + (this.stateComp.currentRing + 1) + ")");
     if (this.stateComp.phase !== "active") return;
 
     const prevRing = this.stateComp.currentRing;
@@ -275,7 +327,7 @@ export class RangrekhaMain extends BaseScriptComponent {
         this.directionHint.startHint(newRing, radius);
       }
       if (this.hudUI) {
-        this.hudUI.setRingInfo(RING_INFOS[newRing].name, newRing, RING_COUNT);
+        this.hudUI.setRingInfo(RING_INFOS[newRing].name, newRing, RING_COUNT, RING_INFOS[newRing].color);
       }
     }
   }
@@ -298,7 +350,7 @@ export class RangrekhaMain extends BaseScriptComponent {
       this.directionHint.startHint(ring, radius);
     }
     if (this.hudUI) {
-      this.hudUI.setRingInfo(RING_INFOS[ring].name, ring, RING_COUNT);
+      this.hudUI.setRingInfo(RING_INFOS[ring].name, ring, RING_COUNT, RING_INFOS[ring].color);
     }
   }
 

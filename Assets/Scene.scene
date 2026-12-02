@@ -1181,7 +1181,6 @@
   ScriptAsset: !<reference> 5b81cf5e-ddec-41bf-844b-77447c7c3105
   ScriptInputsDefault:
     floorY: true
-    placementDistanceCm: true
   ScriptTypesDefault:
     {}
   ScriptInputs:
@@ -1196,7 +1195,6 @@
       cameraObject: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
       stencilRootObject: !<reference.SceneObject> 155b4ac0-978e-4b35-bbad-36d726c33c34
       floorY: !<float> -100.000000
-      placementDistanceCm: !<float> 70.000000
   ScriptTypes:
     "":
       {}

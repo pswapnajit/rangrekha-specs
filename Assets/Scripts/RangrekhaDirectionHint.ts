@@ -3,6 +3,7 @@
 // Must not: manage state, touch UI.
 
 import { RING_INFOS } from "./RangrekhaState";
+import { attachUnlitMaterial, setRmvColor } from "./RangrekhaMaterial";
 
 function buildDashRMV(parent: SceneObject): RenderMeshVisual {
   const layout = [
@@ -29,7 +30,9 @@ function buildDashRMV(parent: SceneObject): RenderMeshVisual {
   builder.appendIndices([0, 2, 1,  0, 3, 2]);
 
   const rmv = parent.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+  attachUnlitMaterial(rmv);
   rmv.mesh = builder.getMesh();
+  builder.updateMesh();
   return rmv;
 }
 
@@ -58,6 +61,7 @@ export class RangrekhaDirectionHint extends BaseScriptComponent {
     }
     this.dashObj = global.scene.createSceneObject("DirectionHint");
     this.dashObj.setParent(this.hintRoot);
+      this.dashObj.layer = this.hintRoot.layer;
     this.dashObj.getTransform().setLocalPosition(new vec3(0, 0.3, 0));
     this.dashRMV = buildDashRMV(this.dashObj);
     this.dashObj.enabled = false;
@@ -74,14 +78,12 @@ export class RangrekhaDirectionHint extends BaseScriptComponent {
     // Colour the dash to ring colour + brightened
     if (this.dashRMV) {
       const info = RING_INFOS[ringIndex];
-      this.dashRMV.mainPassOverrides = {
-        baseColor: new vec4(
+      setRmvColor(this.dashRMV, new vec4(
           Math.min(1, info.color.x + 0.3),
           Math.min(1, info.color.y + 0.3),
           Math.min(1, info.color.z + 0.3),
           1.0
-        )
-      };
+        ));
     }
   }
 
@@ -115,14 +117,12 @@ export class RangrekhaDirectionHint extends BaseScriptComponent {
     const brightness = 0.7 + 0.3 * Math.sin(this.animTime * 8);
     if (this.dashRMV) {
       const info = RING_INFOS[this.currentRing];
-      this.dashRMV.mainPassOverrides = {
-        baseColor: new vec4(
+      setRmvColor(this.dashRMV, new vec4(
           Math.min(1, info.color.x + 0.3) * brightness,
           Math.min(1, info.color.y + 0.3) * brightness,
           Math.min(1, info.color.z + 0.3) * brightness,
           1.0
-        )
-      };
+        ));
     }
   }
 }

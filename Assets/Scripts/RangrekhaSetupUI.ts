@@ -11,6 +11,7 @@ import { FlexDirection, FlexJustify, FlexAlign } from "UIKit.lspkg/Scripts/Compo
 import { addContentToElement } from "UIKit.lspkg/Scripts/Components/Content/ElementContentFactory";
 import { createChildSceneObjectWithParentLayer } from "UIKit.lspkg/Scripts/Utility/SceneUtilities";
 import Event from "InteractionKit.lspkg/Utils/Event";
+import { setLabelText } from "./RangrekhaMaterial";
 
 @component
 export class RangrekhaSetupUI extends BaseScriptComponent {
@@ -59,27 +60,31 @@ export class RangrekhaSetupUI extends BaseScriptComponent {
     const titleObj = createChildSceneObjectWithParentLayer("Title", host);
     const titleItem = titleObj.createComponent(FlexItem.getTypeName()) as FlexItem;
     titleItem.overrideHeight = 4;
+    titleItem.overrideWidth = 26;
     titleItem.flexShrink = 0;
-    addContentToElement(titleObj, { text: "Rangrekha", textSize: 42 });
+    addContentToElement(titleObj, { text: "Rangrekha", textSize: 64, sizeOverride: new vec2(26, 4) });
 
     // Subtitle
     const subtitleObj = createChildSceneObjectWithParentLayer("Subtitle", host);
     const subItem = subtitleObj.createComponent(FlexItem.getTypeName()) as FlexItem;
     subItem.overrideHeight = 3;
+    subItem.overrideWidth = 26;
     subItem.flexShrink = 0;
-    addContentToElement(subtitleObj, { text: "Choose your rangoli size", textSize: 28 });
+    addContentToElement(subtitleObj, { text: "Choose your rangoli size", textSize: 40, sizeOverride: new vec2(26, 3) });
 
     // Size display label
     this.sizeLabel = createChildSceneObjectWithParentLayer("SizeLabel", host);
     const sizeItem = this.sizeLabel.createComponent(FlexItem.getTypeName()) as FlexItem;
     sizeItem.overrideHeight = 3.5;
+    sizeItem.overrideWidth = 26;
     sizeItem.flexShrink = 0;
-    addContentToElement(this.sizeLabel, { text: "90 cm", textSize: 36 });
+    addContentToElement(this.sizeLabel, { text: "90 cm", textSize: 52, sizeOverride: new vec2(26, 3.5) });
 
     // Slider row
     const sliderObj = createChildSceneObjectWithParentLayer("SizeSlider", host);
     const sliderItem = sliderObj.createComponent(FlexItem.getTypeName()) as FlexItem;
     sliderItem.overrideHeight = 4;
+    sliderItem.overrideWidth = 22;
     sliderItem.flexShrink = 0;
 
     this.slider = sliderObj.createComponent(Slider.getTypeName()) as Slider;
@@ -104,10 +109,20 @@ export class RangrekhaSetupUI extends BaseScriptComponent {
     this.placeButton.setVariant({ theme: "System3", shape: "Capsule", style: "Primary" });
     this.placeButton.size = new vec3(20, 4.5, 1);
     this.placeButton.initialize();
-    addContentToElement(btnObj, { text: "Place here", textSize: 36 });
+    addContentToElement(btnObj, { text: "Place here", textSize: 52 });
     this.placeButton.onTriggerUp.add(() => {
       this.onPlace.invoke();
     });
+
+    // Fix (A): IK's MouseInteractor searches for "Physics.ColliderComponent" on the interactable
+    // SceneObject, but UIKit's Element creates a plain "ColliderComponent" on a child.  Without a
+    // Physics.ColliderComponent the ray-cast probe returns no hits and the mouse trigger never fires.
+    // Adding one here (solid, with the button's footprint) lets the mouse click path work while
+    // LEAF / PreviewInteractTool (which bypass physics entirely) remain unaffected.
+    const physCollider = btnObj.createComponent("Physics.ColliderComponent") as ColliderComponent;
+    const boxShape = Shape.createBoxShape();
+    boxShape.size = new vec3(20, 4.5, 1);
+    physCollider.shape = boxShape;
 
     col.refreshChildren();
   }
@@ -115,7 +130,32 @@ export class RangrekhaSetupUI extends BaseScriptComponent {
   private updateSizeLabel(): void {
     if (!this.sizeLabel) return;
     const size = this.SIZE_OPTIONS[this.sizeIndex];
-    addContentToElement(this.sizeLabel, { text: size + " cm", textSize: 36 });
+    setLabelText(this.sizeLabel, size + " cm");
+  }
+
+  /**
+   * Position the panel 55 cm ahead of the camera and about 30 degrees below eye level,
+   * tilted to face the eye: the user is already looking down at the floor where the
+   * rangoli will go, so the panel and the live outline share one view.
+   */
+  updatePanelPosition(camera: SceneObject): void {
+    if (!this.panelHost || !camera) return;
+    const cam = camera.getTransform();
+    const camPos = cam.getWorldPosition();
+    // Lens Studio cameras look along local -Z, so the view direction is -forward.
+    const camFwd = cam.forward.uniformScale(-1);
+    const flatFwd = new vec3(camFwd.x, 0, camFwd.z).normalize();
+
+    const panelPos = new vec3(
+      camPos.x + flatFwd.x * 55,
+      camPos.y - 30,
+      camPos.z + flatFwd.z * 55
+    );
+    this.panelHost.getTransform().setWorldPosition(panelPos);
+
+    // UIKit renders on local +Z, so point +Z from the panel back at the eye.
+    const toCam = camPos.sub(panelPos).normalize();
+    this.panelHost.getTransform().setWorldRotation(quat.lookAt(toCam, new vec3(0, 1, 0)));
   }
 
   show(): void {

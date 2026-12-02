@@ -35,7 +35,6 @@
     finishUI: false
     floorY: false
     hudUI: false
-    placementDistanceCm: false
     ringGeometry: false
     setupUI: false
     stateComp: false
@@ -59,7 +58,6 @@
       cameraObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       stencilRootObject: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       floorY: !<float> -100.000000
-      placementDistanceCm: !<float> 70.000000
   ScriptTypes:
     -
       {}
@@ -74,4 +72,3 @@
     - '// @input SceneObject cameraObject {"hint":"Camera SceneObject for FOV detection"}'
     - '// @input SceneObject stencilRootObject {"hint":"Stencil root SceneObject"}'
     - '// @input float floorY = -155 {"hint":"Floor Y position in world space (cm)"}'
-    - '// @input float placementDistanceCm = 70 {"hint":"Distance ahead of user to place stencil (cm)"}'

@@ -56,15 +56,17 @@ export class RangrekhaFinishUI extends BaseScriptComponent {
     const headerObj = createChildSceneObjectWithParentLayer("FinishHeader", host);
     const headerItem = headerObj.createComponent(FlexItem.getTypeName()) as FlexItem;
     headerItem.overrideHeight = 6;
+    headerItem.overrideWidth = 40;
     headerItem.flexShrink = 0;
-    addContentToElement(headerObj, { text: "Shubh Deepavali!", textSize: 52 });
+    addContentToElement(headerObj, { text: "Shubh Deepavali!", textSize: 120, sizeOverride: new vec2(40, 6) });
 
     // Sub message
     const subObj = createChildSceneObjectWithParentLayer("FinishSub", host);
     const subItem = subObj.createComponent(FlexItem.getTypeName()) as FlexItem;
     subItem.overrideHeight = 4;
+    subItem.overrideWidth = 40;
     subItem.flexShrink = 0;
-    addContentToElement(subObj, { text: "Your rangoli is complete!", textSize: 32 });
+    addContentToElement(subObj, { text: "Your rangoli is complete!", textSize: 64, sizeOverride: new vec2(40, 4) });
 
     // Start Again button
     const btnObj = createChildSceneObjectWithParentLayer("StartAgainBtn", host);
@@ -77,7 +79,7 @@ export class RangrekhaFinishUI extends BaseScriptComponent {
     this.startAgainButton.setVariant({ theme: "System3", shape: "Capsule", style: "Primary" });
     this.startAgainButton.size = new vec3(24, 5, 1);
     this.startAgainButton.initialize();
-    addContentToElement(btnObj, { text: "Start again", textSize: 36 });
+    addContentToElement(btnObj, { text: "Start again", textSize: 52 });
     this.startAgainButton.onTriggerUp.add(() => {
       this.onStartAgain.invoke();
     });

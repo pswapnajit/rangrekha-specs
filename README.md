@@ -9,7 +9,7 @@ Every Diwali (and at Pongal, Onam and weddings), millions of people make rangoli
 
 ## What Rangrekha does
 1. **Setup.** A small panel with a size slider (60 / 90 / 120 cm) resizes the outline on the floor live. Pinch **Place here**.
-2. **Pour.** A 6-ring mandala lies flat on the floor about 70 cm in front of you:
+2. **Pour.** A 6-ring mandala lies flat on the floor in front of you:
    - **Rings:** only the current ring glows and pulses, a moving dash shows which way to trickle the powder, future rings stay faint, and finished rings fill with powder colour.
    - **Colour chip:** a chip next to the stencil shows the colour, for example "Sindoor red", and "Ring 2 of 6". It shrinks after 3 seconds.
    - **Buttons:** **Ring done** and **Back** are big, and sit at knee height so you can reach them with a low pinch.
@@ -36,6 +36,14 @@ Testing found and fixed two real bugs in the finish card:
 - `OnStartEvent` fired again when the card was re-enabled and hid it straight away.
 - After **Start again**, the diya objects are destroyed and recreated, so the test was holding stale references to the old ones.
 
+### Tests pass is not the same as it works
+All five scenarios passed while the preview showed almost nothing, because they check state, not pixels. Reviewing captured preview frames found and fixed:
+- **Nothing rendered.** MeshBuilder meshes need a material and `updateMesh()`. They now share `Assets/Materials/RangrekhaUnlit.mat` through `RangrekhaMaterial.ts`, and runtime objects inherit their parent's render layer.
+- **Stencil behind the user.** A Lens Studio camera looks down its local −Z, so placement now uses `-forward`.
+- **Unreadable UI.** UI Kit labels wrapped one letter per line until they got `sizeOverride`. Re-adding content didn't update the text either, so labels are now set through the `Text` component.
+- **Layout.** The HUD is placed beside the stencil and faces the user. The finish card sits above the far rim, and the out-of-view arrow is head-locked at the bottom of view.
+- **Art.** Each ring is now a real motif (bindu, lotus petals, dots, leaves, wave, marigolds), and each diya is a clay bowl with a flame that faces you.
+
 **Logic proven:** the whole flow, through LEAF and the preview. **Feel unproven:** crouching comfort over a 20-minute pour, real hand tracking with powdery fingers, and powder colours against a real floor on the additive display.
 
 ## Run it
@@ -47,13 +55,16 @@ Testing found and fixed two real bugs in the finish card:
 ## Files
 - `Assets/Scripts/RangrekhaMain.ts`: flow controller, stencil placement and out-of-view detection
 - `Assets/Scripts/RangrekhaState.ts`: ring state, colours and step logic
-- `Assets/Scripts/RangrekhaRingGeometry.ts`: flat ring meshes built with MeshBuilder, and their colours
+- `Assets/Scripts/RangrekhaRingGeometry.ts`: flat motif meshes for each ring, built with MeshBuilder
+- `Assets/Scripts/RangrekhaMaterial.ts`: shared unlit material, colour and label helpers
 - `Assets/Scripts/RangrekhaDirectionHint.ts`: the glowing dash that travels along the current ring
 - `Assets/Scripts/RangrekhaDiya.ts`, `RangrekhaFinishUI.ts`: finish celebration
 - `Assets/Scripts/RangrekhaSetupUI.ts`: setup panel (size slider, outline, Place here)
 - `Assets/Scripts/RangrekhaHUDUI.ts`: colour chip, Ring done / Back buttons, out-of-view arrow
 - `Assets/Scripts/*Scenario.ts`, `LeafIndex.ts`, `RangrekhaLeafInteractor.ts`: LEAF tests
 - `devpost/`: the design brief from `plan-lens`, plus screenshots
+
+Demo video: see the Devpost page.
 
 ## Disclosure
 The project started from Snap's SPECS Base Template (Interaction Kit) and uses UI Kit and the LEAF package from the Lens Studio Asset Library. Everything else was planned and built during the submission period.

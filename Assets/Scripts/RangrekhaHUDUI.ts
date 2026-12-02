@@ -10,6 +10,7 @@ import { FlexDirection, FlexJustify, FlexAlign } from "UIKit.lspkg/Scripts/Compo
 import { addContentToElement } from "UIKit.lspkg/Scripts/Components/Content/ElementContentFactory";
 import { createChildSceneObjectWithParentLayer } from "UIKit.lspkg/Scripts/Utility/SceneUtilities";
 import Event from "InteractionKit.lspkg/Utils/Event";
+import { attachUnlitMaterial, setRmvColor, setLabelText } from "./RangrekhaMaterial";
 
 function buildArrowRMV(parent: SceneObject): RenderMeshVisual {
   const layout = [
@@ -27,10 +28,12 @@ function buildArrowRMV(parent: SceneObject): RenderMeshVisual {
     -1.5,  0, -1,   0, 1, 0,  1, 1, 0.3, 1,  // left base
      1.5,  0, -1,   0, 1, 0,  1, 1, 0.3, 1,  // right base
   ]);
-  builder.appendIndices([0, 2, 1]);
+  builder.appendIndices([0, 2, 1, 0, 1, 2]); // double-sided
 
   const rmv = parent.createComponent("Component.RenderMeshVisual") as RenderMeshVisual;
+  attachUnlitMaterial(rmv, new vec4(1, 0.85, 0.2, 1));
   rmv.mesh = builder.getMesh();
+  builder.updateMesh();
   return rmv;
 }
 
@@ -77,23 +80,25 @@ export class RangrekhaHUDUI extends BaseScriptComponent {
     const host = this.chipHost;
     const col = host.createComponent(FlexLayout.getTypeName()) as FlexLayout;
     col.direction = FlexDirection.Column;
-    col.width = 14;
-    col.height = 6;
+    col.width = 22;
+    col.height = 9;
     col.justifyContent = FlexJustify.SpaceAround;
     col.alignItems = FlexAlign.Center;
     col.rowGap = 0.5;
 
     this.colorNameLabel = createChildSceneObjectWithParentLayer("ColorName", host);
     const nameItem = this.colorNameLabel.createComponent(FlexItem.getTypeName()) as FlexItem;
-    nameItem.overrideHeight = 2.5;
+    nameItem.overrideHeight = 4;
+    nameItem.overrideWidth = 22;
     nameItem.flexShrink = 0;
-    addContentToElement(this.colorNameLabel, { text: "Sindoor red", textSize: 32 });
+    addContentToElement(this.colorNameLabel, { text: "Sindoor red", textSize: 60, sizeOverride: new vec2(22, 4) });
 
     this.ringProgressLabel = createChildSceneObjectWithParentLayer("RingProgress", host);
     const progItem = this.ringProgressLabel.createComponent(FlexItem.getTypeName()) as FlexItem;
-    progItem.overrideHeight = 2;
+    progItem.overrideHeight = 3;
+    progItem.overrideWidth = 22;
     progItem.flexShrink = 0;
-    addContentToElement(this.ringProgressLabel, { text: "Ring 1 of 6", textSize: 26 });
+    addContentToElement(this.ringProgressLabel, { text: "Ring 1 of 6", textSize: 44, sizeOverride: new vec2(22, 3) });
 
     col.refreshChildren();
   }
@@ -120,7 +125,7 @@ export class RangrekhaHUDUI extends BaseScriptComponent {
     ringDoneButton.setVariant({ theme: "System3", shape: "Round", style: "Primary" });
     ringDoneButton.size = new vec3(16, 7, 1);
     ringDoneButton.initialize();
-    addContentToElement(doneObj, { text: "Ring done", textSize: 32 });
+    addContentToElement(doneObj, { text: "Ring done", textSize: 52 });
     ringDoneButton.onTriggerUp.add(() => {
       this.onRingDone.invoke();
     });
@@ -133,10 +138,10 @@ export class RangrekhaHUDUI extends BaseScriptComponent {
     backItem.flexShrink = 0;
 
     const backButton = backObj.createComponent(Button.getTypeName()) as Button;
-    backButton.setVariant({ theme: "System3", shape: "Round", style: "Ghost" });
+    backButton.setVariant({ theme: "System3", shape: "Round", style: "Secondary" });
     backButton.size = new vec3(10, 5, 1);
     backButton.initialize();
-    addContentToElement(backObj, { text: "Back", textSize: 28 });
+    addContentToElement(backObj, { text: "Back", textSize: 44 });
     backButton.onTriggerUp.add(() => {
       this.onBack.invoke();
     });
@@ -156,7 +161,7 @@ export class RangrekhaHUDUI extends BaseScriptComponent {
       this.chipShrinkTimer += getDeltaTime();
       if (this.chipShrinkTimer > 3.0) {
         const shrinkProgress = Math.min((this.chipShrinkTimer - 3.0) / 0.5, 1.0);
-        const scale = 1.0 - shrinkProgress * 0.6;
+        const scale = 1.0 - shrinkProgress * 0.3;
         this.chipHost.getTransform().setLocalScale(new vec3(scale, scale, 1));
         if (shrinkProgress >= 1.0) {
           this.chipShrunk = true;
@@ -165,16 +170,10 @@ export class RangrekhaHUDUI extends BaseScriptComponent {
     }
   }
 
-  setRingInfo(ringName: string, ringIndex: number, totalRings: number): void {
-    if (this.colorNameLabel) {
-      addContentToElement(this.colorNameLabel, { text: ringName, textSize: 32 });
-    }
-    if (this.ringProgressLabel) {
-      addContentToElement(this.ringProgressLabel, {
-        text: "Ring " + (ringIndex + 1) + " of " + totalRings,
-        textSize: 26
-      });
-    }
+  setRingInfo(ringName: string, ringIndex: number, totalRings: number, color?: vec4): void {
+    // The colour name is drawn in the powder colour itself, so it doubles as the swatch.
+    if (this.colorNameLabel) setLabelText(this.colorNameLabel, ringName, color);
+    if (this.ringProgressLabel) setLabelText(this.ringProgressLabel, "Ring " + (ringIndex + 1) + " of " + totalRings);
     // Reset chip to full size for 3s
     this.chipShrinkTimer = 0;
     this.chipShrunk = false;
@@ -183,14 +182,22 @@ export class RangrekhaHUDUI extends BaseScriptComponent {
     }
   }
 
-  showArrow(direction: vec3): void {
+  showArrow(toStencil: vec3, cam?: Transform): void {
     if (!this.arrowHost) return;
     this.arrowHost.enabled = true;
-    // Rotate arrow to point toward stencil (yaw in XZ plane)
-    const angle = Math.atan2(direction.x, direction.z);
-    this.arrowHost.getTransform().setLocalRotation(
-      quat.fromEulerAngles(0, angle * 180 / Math.PI, 0)
-    );
+    if (!cam) return;
+    // Head-locked: 50 cm ahead and 12 cm below the centre of view, pointing (in the
+    // plane of the view) toward the stencil.
+    const view = cam.forward.uniformScale(-1);
+    const back = cam.forward;
+    const pos = cam.getWorldPosition().add(view.uniformScale(50)).add(cam.up.uniformScale(-12));
+    let d = toStencil.sub(view.uniformScale(toStencil.dot(view)));
+    if (d.length < 0.01) d = cam.up.uniformScale(-1);
+    d = d.normalize();
+    const t = this.arrowHost.getTransform();
+    t.setWorldPosition(pos);
+    t.setWorldRotation(quat.lookAt(d, back));
+    t.setWorldScale(new vec3(1.6, 1.6, 1.6));
   }
 
   hideArrow(): void {
